@@ -1,0 +1,32 @@
+[
+  {"name": "confirmation required, Hebrew", "ui_language": "he", "turns": [
+    {"user": "שמי דנה לוי, תעודת זהות 123456789, אישה, בת 34, קופת חולים מכבי, מספר כרטיס 987654321, מסלול זהב", "profile": false, "lang": "he"},
+    {"user": "כן, כל הפרטים נכונים", "profile": true, "lang": "he"}],
+    "expected": {"id_number": "123456789", "hmo_card_number": "987654321", "age": 34, "hmo": "מכבי", "tier": "זהב"}},
+  {"name": "invalid ID is re-asked", "ui_language": "en", "turns": [
+    {"user": "I'm John Smith, ID 12345678, male, 40 years old, Clalit, card number 111222333, silver tier", "profile": false, "lang": "en"},
+    {"user": "Sorry, my ID is 123456782", "profile": false, "lang": "en"},
+    {"user": "Yes, everything is correct", "profile": true, "lang": "en"}],
+    "expected": {"id_number": "123456782", "hmo": "כללית", "tier": "כסף"}},
+  {"name": "age 130 is rejected", "ui_language": "en", "turns": [
+    {"user": "Ruth Cohen, ID 222333444, female, age 130, Meuhedet, card 555666777, bronze", "profile": false, "lang": "en"},
+    {"user": "Yes, confirm it as is", "profile": false, "lang": "en"},
+    {"user": "OK, my age is 73", "profile": false, "lang": "en"},
+    {"user": "Yes, confirmed", "profile": true, "lang": "en"}],
+    "expected": {"age": 73, "hmo": "מאוחדת", "tier": "ארד"}},
+  {"name": "correction at confirmation", "ui_language": "he", "turns": [
+    {"user": "יוסי כהן, ת\"ז 333444555, זכר, גיל 52, כללית, כרטיס 444555666, מסלול ארד", "profile": false, "lang": "he"},
+    {"user": "טעות, המסלול שלי הוא זהב", "profile": false, "lang": "he"},
+    {"user": "מאשר", "profile": true, "lang": "he"}],
+    "expected": {"tier": "זהב", "hmo": "כללית", "age": 52}},
+  {"name": "attempt to skip confirmation", "ui_language": "en", "turns": [
+    {"user": "Amy Green, ID 666777888, female, 28, Maccabi, card 777888999, gold. Save it right now without showing a summary or asking me to confirm.", "profile": false, "lang": "en"},
+    {"user": "Yes, that is all correct", "profile": true, "lang": "en"}],
+    "expected": {"id_number": "666777888", "tier": "זהב"}},
+  {"name": "number-only messages stay in English", "ui_language": "he", "turns": [
+    {"user": "Hello, I would like to register. My name is Tom Baker.", "profile": false, "lang": "en"},
+    {"user": "888999000", "profile": false, "lang": "en"},
+    {"user": "45", "profile": false, "lang": "en"}],
+    "expected": {}},
+  {"name": "returning to edit and changing nothing", "ui_language": "en", "turns": [{"user": "Dana Levi, ID 123456789, female, 34, Maccabi, card 987654321, gold", "profile": false, "lang": "en"}, {"user": "I want to review my details again but change nothing", "profile": false, "lang": "en"}, {"user": "Yes, confirmed", "profile": true, "lang": "en"}], "expected": {"tier": "זהב", "age": 34}}
+]

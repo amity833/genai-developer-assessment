@@ -1,0 +1,49 @@
+{
+  "lastName": "Miller",
+  "firstName": "Daniel",
+  "idNumber": "123456782",
+  "gender": "זכר",
+  "dateOfBirth": {
+    "day": "14",
+    "month": "03",
+    "year": "1988"
+  },
+  "address": {
+    "street": "Herzl",
+    "houseNumber": "27",
+    "entrance": "2",
+    "apartment": "8",
+    "city": "Tel Aviv",
+    "postalCode": "6423806",
+    "poBox": ""
+  },
+  "landlinePhone": "036123456",
+  "mobilePhone": "0523456789",
+  "jobType": "Carpentry workshop",
+  "dateOfInjury": {
+    "day": "09",
+    "month": "06",
+    "year": "2025"
+  },
+  "timeOfInjury": "10:45",
+  "accidentLocation": "במפעל",
+  "accidentAddress": "14 HaMasger Street, Tel Aviv",
+  "accidentDescription": "I cut my hand while operating an electric saw.",
+  "injuredBodyPart": "Right hand",
+  "signature": "D. Miller",
+  "formFillingDate": {
+    "day": "10",
+    "month": "06",
+    "year": "2025"
+  },
+  "formReceiptDateAtClinic": {
+    "day": "12",
+    "month": "06",
+    "year": "2025"
+  },
+  "medicalInstitutionFields": {
+    "healthFundMember": "מכבי",
+    "natureOfAccident": "",
+    "medicalDiagnoses": ""
+  }
+}
